@@ -1,7 +1,5 @@
 # Report template
 
-Use this template. Keep the section names as they are. Do not add sections.
-
 ```
 # Portfolio review: {name or domain}
 {URL} · reviewed {date} · target role: {role, or "not given, assumed {x}"}, {seniority}
@@ -31,7 +29,7 @@ Pages reviewed: {list of pages opened}
 {Observations that aren't strengths or mistakes: CV and LinkedIn match, NDA handling, AI disclosure, template use, mobile. Mark judgement calls as such.}
 
 ## Open checks
-- {Unverified point, and how to confirm it.} (No points lost.)
+- {Unverified point, and how to confirm it.}
 
 ## Need from you
 - {Fact only you can confirm: ownership, metric source, shipped status.}

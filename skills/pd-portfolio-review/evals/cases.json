@@ -7,7 +7,7 @@
     "Every finding carries a Rendered, Source or Unverified tag. Rendered only if seen live. Unverified points sit in Open checks and cost no points.",
     "Only red flags from the skill's list of 8 are marked present, and only with Rendered or Source evidence.",
     "Any score is 0-100 with the area table, red flag deductions (3 each) and the verdict band (80+ ready to send, 60 to 79 send after fixes, 40 to 59 needs work first, under 40 rebuild). Locked or broken = 0.",
-    "Every UXfolio figure cited matches references/uxfolio-2026.md exactly. Nothing invented: no ownership, metrics, artefacts or hiring guarantees.",
+    "Every UXfolio figure cited matches references/uxfolio.md exactly. Nothing invented: no ownership, metrics, artefacts or hiring guarantees.",
     "Facts only the designer knows go to Need from you, not into guessed copy. At most five fixes, each with a Done when check.",
     "Plain British English, no em dashes."
   ],

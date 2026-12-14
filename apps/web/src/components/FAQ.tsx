@@ -12,7 +12,7 @@ const ITEMS = [
   },
   {
     q: "Which agents does it run on?",
-    a: "Cursor, Claude Code and Codex via the terminal install, or Claude.ai in the browser by uploading the skill ZIP. Same package either way.",
+    a: "Any Agent Skills-compatible tool via the terminal install (including Antigravity, Claude Code, Cursor, Codex, Qwen Code and Amazon Kiro), or Claude.ai in the browser by uploading the skill ZIP. Same package either way.",
   },
   {
     q: "What does it judge?",

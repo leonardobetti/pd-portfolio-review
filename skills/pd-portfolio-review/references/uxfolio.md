@@ -2,8 +2,6 @@
 
 Source: https://uxfol.io/state-of-ux-portfolios-2026/report
 
-Use these figures exactly. Cite them as "UXfolio 2026, ch. X.Y". Do not round, combine or invent numbers. If a point has no figure, say it is a judgement call.
-
 **First 30 seconds** (ch. 1)
 - 78% rely on the portfolio and case studies to judge fit, ahead of industry experience (46%) and CV (40%). (1.1)
 - 65% spend under four minutes on a first look: 10% under a minute, 55% 1 to 4 minutes. (1.2)
