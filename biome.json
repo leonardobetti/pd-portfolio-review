@@ -1,14 +1,13 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "**",
       "!!**/node_modules",
       "!!**/.next",
       "!!**/out",
@@ -16,43 +15,9 @@
       "!!**/build",
       "!!**/bun.lock",
       "!!**/next-env.d.ts",
-      "!!**/skills/**/evals/fixtures"
+      "!!**/skills/**/evals/fixtures",
+      "!!**/*.md"
     ]
-  },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
-    }
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 80
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "recommended"
-    },
-    "domains": {
-      "next": "recommended",
-      "react": "recommended"
-    }
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double",
-      "semicolons": "always"
-    }
-  },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
   },
   "overrides": [
     {
@@ -64,6 +29,19 @@
           },
           "style": {
             "noDescendingSpecificity": "off"
+          },
+          "suspicious": {
+            "useBaseline": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/components/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
           }
         }
       }

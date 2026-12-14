@@ -26,24 +26,24 @@ const ITEMS = [
 
 export function FAQ() {
   return (
-    <RevealSection id="faq" className="section">
+    <RevealSection className="section" id="faq">
       <div className="container">
         <MaskText as="h2" className="h2" lines={["Questions"]} />
-        <div className="mt-10 divide-y divide-border border-y border-border">
+        <div className="divide-border border-border mt-10 divide-y border-y">
           {ITEMS.map((item) => (
-            <details key={item.q} className="group py-5">
-              <summary className="cursor-pointer list-none text-lead text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
+            <details className="group py-5" key={item.q}>
+              <summary className="text-lead text-foreground cursor-pointer list-none marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-6">
                   {item.q}
                   <span
                     aria-hidden
-                    className="mt-1 text-muted transition group-open:rotate-45"
+                    className="text-muted mt-1 transition group-open:rotate-45"
                   >
                     +
                   </span>
                 </span>
               </summary>
-              <p className="mt-3 max-w-[52ch] text-muted-strong">{item.a}</p>
+              <p className="text-muted-strong mt-3 max-w-[52ch]">{item.a}</p>
             </details>
           ))}
         </div>

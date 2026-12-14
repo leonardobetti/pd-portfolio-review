@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -47,11 +48,36 @@ export const metadata: Metadata = {
   },
 };
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Product Designer Portfolio Review",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Cross-platform",
+  url: SITE_URL,
+  description:
+    "An open Agent Skill that reviews UX, UI and product design portfolios from a URL and returns a scored report with evidence tags, red flags and prioritised fixes.",
+  license:
+    "https://github.com/leonardobetti/pd-portfolio-review/blob/main/LICENSE",
+  isAccessibleForFree: true,
+  author: {
+    "@type": "Person",
+    name: "Leonardo Betti",
+    url: "https://leonardobetti.co.uk",
+  },
+  codeRepository: "https://github.com/leonardobetti/pd-portfolio-review",
+} as const;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${inter.variable} h-full antialiased`}>
+    <html className={`${inter.variable} h-full antialiased`} lang="en-GB">
       <body className="min-h-full font-sans">
-        {children}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD structured data
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+          type="application/ld+json"
+        />
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>

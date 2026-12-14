@@ -8,7 +8,7 @@ const STEPS = [
   },
   {
     title: "It reads like a hiring reviewer",
-    body: "Home, work list, the first project and the one closest to your target role, About and contact. A first scan of about 30 seconds, then a careful pass.",
+    body: "Home, work list, the first project and the one closest to your target role, About and contact. A first scan of about 30 seconds, then a careful\u00A0pass.",
   },
   {
     title: "You get a scored report",
@@ -18,7 +18,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <RevealSection id="how-it-works" className="section">
+    <RevealSection className="section" id="how-it-works">
       <div className="container">
         <MaskText
           as="h2"
@@ -27,12 +27,12 @@ export function HowItWorks() {
         />
         <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t border-border pt-6">
-              <p className="text-xs uppercase tracking-[0.08em] text-muted">
+            <li className="border-border border-t pt-6" key={step.title}>
+              <p className="text-muted text-xs tracking-[0.08em] uppercase">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="h3 mt-3">{step.title}</h3>
-              <p className="mt-3 text-muted-strong">{step.body}</p>
+              <p className="text-muted-strong mt-3">{step.body}</p>
             </li>
           ))}
         </ol>

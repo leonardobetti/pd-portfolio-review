@@ -5,15 +5,16 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "bun run --filter web dev",
     "build": "bun run --filter web build",
-    "start": "bun run --filter web start",
-    "lint": "biome check .",
-    "format": "biome format --write .",
-    "check": "biome check --write ."
+    "check": "ultracite fix",
+    "dev": "bun run --filter web dev",
+    "format": "ultracite fix",
+    "lint": "ultracite check",
+    "start": "bun run --filter web start"
   },
-  "packageManager": "bun@1.4.3",
   "devDependencies": {
-    "@biomejs/biome": "2.5.15"
-  }
+    "@biomejs/biome": "2.6.11",
+    "ultracite": "^8.3.2"
+  },
+  "packageManager": "bun@1.4.3"
 }

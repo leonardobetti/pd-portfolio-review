@@ -17,7 +17,7 @@ const STEPS = [
     body: (
       <>
         Open the{" "}
-        <a href={SKILL_FOLDER_URL} target="_blank" rel="noopener noreferrer">
+        <a href={SKILL_FOLDER_URL} rel="noopener noreferrer" target="_blank">
           pd-portfolio-review
         </a>{" "}
         folder on GitHub. Download the repo ZIP, then keep only that folder. Zip
@@ -32,7 +32,7 @@ const STEPS = [
     body: (
       <>
         Go to Settings &gt; Capabilities and enable{" "}
-        <strong className="font-medium text-foreground">
+        <strong className="text-foreground font-medium">
           Code execution and file creation
         </strong>
         . Skills need this on.
@@ -44,12 +44,12 @@ const STEPS = [
     body: (
       <>
         Open{" "}
-        <a href={CLAUDE_SKILLS_URL} target="_blank" rel="noopener noreferrer">
+        <a href={CLAUDE_SKILLS_URL} rel="noopener noreferrer" target="_blank">
           Customize &gt; Skills
         </a>
         , click +, then Create skill and Upload a skill. Choose your ZIP file.
         Toggle{" "}
-        <strong className="font-medium text-foreground">
+        <strong className="text-foreground font-medium">
           pd-portfolio-review
         </strong>{" "}
         on when it appears.
@@ -73,9 +73,9 @@ const STEPS = [
 
 export function UseInClaude() {
   return (
-    <RevealSection id="use-in-claude" className="section">
+    <RevealSection className="section" id="use-in-claude">
       <div className="container">
-        <p className="mb-4 text-xs uppercase tracking-[0.08em] text-accent">
+        <p className="text-accent mb-4 text-xs tracking-[0.08em] uppercase">
           Browser
         </p>
         <MaskText
@@ -83,9 +83,9 @@ export function UseInClaude() {
           className="h2 max-w-[18ch]"
           lines={["Use it in Claude.ai"]}
         />
-        <p className="mt-5 max-w-[48ch] text-muted-strong">
+        <p className="text-muted-strong mt-5 max-w-[48ch]">
           No terminal. Upload the skill in{" "}
-          <a href={CLAUDE_URL} target="_blank" rel="noopener noreferrer">
+          <a href={CLAUDE_URL} rel="noopener noreferrer" target="_blank">
             Claude.ai
           </a>
           , then review a portfolio in chat. Built for designers who would
@@ -94,19 +94,19 @@ export function UseInClaude() {
 
         <ol className="mt-12 grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t border-border pt-6">
-              <p className="text-xs uppercase tracking-[0.08em] text-accent">
+            <li className="border-border border-t pt-6" key={step.title}>
+              <p className="text-accent text-xs tracking-[0.08em] uppercase">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="h3 mt-3">{step.title}</h3>
-              <p className="mt-3 text-muted-strong">{step.body}</p>
+              <p className="text-muted-strong mt-3">{step.body}</p>
             </li>
           ))}
         </ol>
 
-        <p className="mt-10 max-w-[48ch] text-small text-muted">
+        <p className="text-small text-muted mt-10 max-w-[48ch]">
           See Anthropic&apos;s guide on{" "}
-          <a href={CLAUDE_HELP_URL} target="_blank" rel="noopener noreferrer">
+          <a href={CLAUDE_HELP_URL} rel="noopener noreferrer" target="_blank">
             using skills in Claude
           </a>
           .

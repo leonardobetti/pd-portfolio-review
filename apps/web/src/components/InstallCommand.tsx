@@ -1,46 +1,82 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export const INSTALL_COMMAND =
   "npx skills add leonardobetti/pd-portfolio-review@pd-portfolio-review";
 
-type InstallCommandProps = {
+interface InstallCommandProps {
   className?: string;
-};
+}
 
 export function InstallCommand({ className = "" }: InstallCommandProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
-  async function copy() {
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    },
+    []
+  );
+
+  const copy = useCallback(async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(INSTALL_COMMAND);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      ok = true;
     } catch {
-      setCopied(false);
+      try {
+        const area = document.createElement("textarea");
+        area.value = INSTALL_COMMAND;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(area);
+      } catch {
+        ok = false;
+      }
     }
-  }
+
+    if (!ok) {
+      setCopied(false);
+      return;
+    }
+
+    setCopied(true);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => setCopied(false), 1800);
+  }, []);
 
   return (
     <div
       className={`flex w-full flex-col gap-3 sm:flex-row sm:items-stretch ${className}`}
     >
-      <code className="mono flex min-w-0 flex-1 items-center overflow-x-auto whitespace-nowrap border border-border bg-surface px-4 py-3 text-muted-strong">
+      <code className="mono border-border bg-surface text-muted-strong flex min-w-0 flex-1 items-center overflow-x-auto border px-4 py-3 whitespace-nowrap">
         {INSTALL_COMMAND}
       </code>
       <button
-        type="button"
+        className="border-accent bg-accent-soft text-small text-foreground hover:bg-accent hover:text-background grid min-h-11 shrink-0 cursor-pointer place-items-center border px-5 py-3 font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98]"
         onClick={copy}
-        className="grid shrink-0 place-items-center border border-accent bg-accent-soft px-5 py-3 text-small font-medium text-foreground transition-colors hover:bg-accent hover:text-background"
+        type="button"
       >
-        <span className="invisible col-start-1 row-start-1" aria-hidden>
+        <span aria-hidden className="invisible col-start-1 row-start-1">
           Copy command
         </span>
         <span className="col-start-1 row-start-1">
           {copied ? "Copied" : "Copy command"}
         </span>
       </button>
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Copied install command" : ""}
+      </span>
     </div>
   );
 }
